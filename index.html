@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>库存信息-完全对齐版</title>
+    <style>
+        :root {
+            --text-main: #333333;   /* 主数值颜色 */
+            --text-sub: #999999;    /* 标签颜色 */
+            --orange: #FF8D32;      /* 按钮颜色 */
+            --border: #F2F3F5;      /* 线条颜色 */
+            
+            /* 统一字号层级 */
+            --font-label: 14px;     /* 标题标签字号 */
+            --font-num: 22px;       /* 核心数值字号 */
+            --font-item: 13px;      /* 列表项标签字号 */
+            --font-val: 14px;       /* 列表项数值字号 */
+            
+            --row-h: 24px;          /* 列表行高 */
+        }
+
+        body {
+            background-color: #1a1a1a;
+            margin: 0;
+            padding: 40px 20px;
+            font-family: -apple-system, system-ui, sans-serif;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            width: 350px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            box-sizing: border-box;
+        }
+
+        /* 头部样式 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .header .title { font-size: 16px; font-weight: 600; color: var(--text-main); }
+        .header .more { font-size: 14px; color: var(--orange); text-decoration: none; }
+
+        /* 通用布局结构 */
+        .info-layout {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 左侧数字区：确保上下两组文字大小完全一致 */
+        .num-box {
+            flex: 1;
+        }
+        .num-label {
+            font-size: var(--font-label);
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .num-val {
+            font-size: var(--font-num);
+            font-weight: bold;
+            color: var(--text-main);
+        }
+        .unit { font-size: 14px; font-weight: normal; margin-left: 2px; }
+
+        /* 右侧列表区：宽度固定以实现垂直对齐 */
+        .list-box {
+            width: 175px; 
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--row-h);
+        }
+        .lbl { font-size: var(--font-item); color: var(--text-sub); flex-shrink: 0; }
+        .val { font-size: var(--font-val); color: var(--text-main); text-align: right; }
+
+        /* --- 核心动画：无限正向不逆向 --- */
+        .animate-window {
+            height: var(--row-h);
+            overflow: hidden;
+        }
+        .scroll-list {
+            display: flex;
+            flex-direction: column;
+            animation: move-up-forward 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+        @keyframes move-up-forward {
+            0%, 40% { transform: translateY(0); }
+            50%, 90% { transform: translateY(-24px); }
+            100% { transform: translateY(-48px); }
+        }
+
+        /* 问号图标 */
+        .info-icon {
+            display: inline-flex;
+            width: 13px; height: 13px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            font-size: 10px; color: #ccc;
+            justify-content: center; align-items: center;
+            margin-left: 4px;
+            transform: scale(0.9);
+        }
+
+        /* 底部区域 */
+        .footer-section {
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+        .check-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .time-label { font-size: 13px; color: var(--text-sub); }
+        .btn {
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <span class="title">库存信息</span>
+        <a href="#" class="more">要货记录 &gt;</a>
+    </div>
+
+    <div class="info-layout">
+        <div class="num-box">
+            <div class="num-label">门店库存</div>
+            <div class="num-val">117<span class="unit">件</span></div>
+        </div>
+        
+        <div class="list-box">
+            <div class="row">
+                <span class="lbl">大仓库存</span>
+                <span class="val">19129 件</span>
+            </div>
+            <div class="animate-window">
+                <div class="scroll-list">
+                    <div class="row">
+                        <span class="lbl">在途库存 <i class="info-icon">?</i></span>
+                        <span class="val">199 件</span>
+                    </div>
+                    <div class="row">
+                        <span class="lbl">预计到货</span>
+                        <span class="val">10月10日 13件</span>
+                    </div>
+                    <div class="row">
+                        <span class="lbl">在途库存 <i class="info-icon">?</i></span>
+                        <span class="val">199 件</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <div class="check-header">
+            <span class="time-label">最近一次盘点时间：2025-07-09</span>
+            <button class="btn">去盘点</button>
+        </div>
+        
+        <div class="info-layout" style="align-items: flex-end;">
+            <div class="num-box">
+                <div class="num-label">库存差异数量</div>
+                <div class="num-val">30<span class="unit">件</span></div>
+            </div>
+            
+            <div class="list-box">
+                <div class="row">
+                    <span class="lbl">前场库存</span>
+                    <span class="val">199 件</span>
+                </div>
+                <div class="row">
+                    <span class="lbl">后场库存</span>
+                    <span class="val">199 件</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
